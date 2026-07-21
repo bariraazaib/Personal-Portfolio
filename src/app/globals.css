@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────
+   DESIGN TOKENS — Warm Peach Theme & Fonts
+   ────────────────────────────────────────────── */
+
+:root {
+  /* Warm Dark Mode (fallback/default) */
+  --color-background: #0f0b0a;
+  --color-surface: #171110;
+  --color-surface-elevated: #211917;
+  --color-foreground: #f3d0c8;
+  --color-muted: #a6938f;
+  --color-border: #2d201d;
+  --color-accent: #de6b5d;
+  --color-accent-hover: #ea8173;
+
+  --color-primary: var(--color-accent);
+  --color-skill-green: #10b981;
+
+  /* Font families */
+  --font-heading: "Times New Roman", Times, serif;
+  --font-body: "Times New Roman", Times, serif;
+}
+
+/* Light Mode (default loaded) */
+.light {
+  --color-background: transparent;
+  --color-surface: rgba(255, 255, 255, 0.75);
+  --color-surface-elevated: rgba(255, 255, 255, 0.9);
+  --color-foreground: #1a1a1a;
+  --color-muted: #555b66;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-accent: #de6b5d;
+  --color-accent-hover: #c95245;
+
+  --color-primary: var(--color-accent);
+  --color-skill-green: #10b981;
+}
+
+/* ──────────────────────────────────────────────
+   TAILWIND v4 @theme — register custom tokens
+   ────────────────────────────────────────────── */
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-primary: var(--color-primary);
+  --color-skill-green: var(--color-skill-green);
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+}
+
+/* ──────────────────────────────────────────────
+   COMPONENTS
+   ────────────────────────────────────────────── */
+
+.btn-primary {
+  @apply bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full font-bold text-lg transition-all hover:-translate-y-1;
+  box-shadow: 0 10px 15px -3px rgba(222, 107, 93, 0.2), 0 4px 6px -4px rgba(222, 107, 93, 0.2);
+}
+
+.btn-secondary {
+  @apply bg-skill-green text-white px-6 py-2 rounded-full font-medium hover:bg-skill-green/90 transition-all;
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2), 0 4px 6px -4px rgba(16, 185, 129, 0.2);
+}
+
+.btn-outline {
+  @apply bg-white border-2 border-gray-100 hover:border-primary/20 text-gray-700 px-8 py-4 rounded-full font-bold text-lg transition-all;
+}
+
+/* ──────────────────────────────────────────────
+   BASE STYLES
+   ────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(to right bottom, rgba(11, 11, 11, 0), rgb(243, 208, 200));
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  transition: color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #de6b5d;
+}
+
+/* Placeholder white */
+::placeholder {
+  color: #fff;
+  opacity: 1;
+}
+
+/* ──────────────────────────────────────────────
+   SCROLLBAR
+   ────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ──────────────────────────────────────────────
+   SELECTION
+   ────────────────────────────────────────────── */
+
+::selection {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+/* ──────────────────────────────────────────────
+   UTILITIES
+   ────────────────────────────────────────────── */
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-accent), #f4a261);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow dot for decorative purposes */
+.glow-dot {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+  opacity: 0.1;
+  pointer-events: none;
+  filter: blur(60px);
+}
